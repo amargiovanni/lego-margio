@@ -216,7 +216,20 @@ export function start(project) {
     }
     return new Promise(res => setTimeout(() => { ac.close(); res(); }, 3300));
   }
+  // due fischi brevi e uno lungo, con le note un po' stonate di un fischietto a vapore
+  function whistle() {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const ac = new AC(), t0 = ac.currentTime + 0.05;
+    for (const [at, len] of [[0, 0.3], [0.45, 0.3], [0.95, 1.4]]) for (const hz of [587, 698, 880]) {
+      const o = ac.createOscillator(), g = ac.createGain(), t = t0 + at;
+      o.type = 'triangle'; o.frequency.setValueAtTime(hz * 0.94, t); o.frequency.linearRampToValueAtTime(hz, t + 0.09);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 0.05); g.gain.setValueAtTime(0.06, t + len - 0.1); g.gain.linearRampToValueAtTime(0, t + len);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len);
+    }
+    return new Promise(res => setTimeout(() => { ac.close(); res(); }, 2600));
+  }
   function sound() {
+    if (project.sound === 'whistle') return whistle();
     if (project.sound === 'engine') return engine();
     if (project.sound === 'foghorn') return foghorn();
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;

@@ -23,10 +23,10 @@ Raccolta di progetti LEGO con istruzioni 3D passo passo, per un bambino e un gen
 - Un pezzo: `{kind, color, x, z, y, w, d}`. Tipi e colori in `src/parts.js`, geometrie in `src/model3d.js`.
 - `under: true`: si aggancia da sotto (passo "capovolgi").
 - Asse con ruote: raggio 1,5, centro a y = 0,6 unità. Sopra ci vuole un mattoncino di spessore prima di qualcosa di più largo.
-- Campi del progetto: `note`, `done`, `go`, `sound` (`jingle`, `horn`, `engine`, `foghorn`), `motion` (`fly`, `sail`, altrimenti guida), `hero` (inquadratura finale), `together` (progetti che devono poter restare montati insieme), `swaps` (sostituzioni), `seen` (pezzi contati nella foto).
+- Campi del progetto: `note`, `done`, `go`, `sound` (`jingle`, `horn`, `engine`, `foghorn`, `whistle`), `motion` (`fly`, `sail`, altrimenti guida), `hero` (inquadratura finale), `together` (progetti che devono poter restare montati insieme), `swaps` (sostituzioni), `seen` (pezzi contati nella foto).
 
 ## Vincoli
 
 - Due soli assi con ruote e una sola piastra verde 6x12: quasi tutti i progetti se li contendono. Dillo in `note`.
-- Il sito viaggia dentro il Worker, non come asset statici: dall'ambiente cloud l'upload degli asset fallisce con 401, perché il proxy sostituisce il token temporaneo. Limite dello script: 3 MB compressi sul piano gratuito, 10 su quello a pagamento. Ora è a circa 1,8 e pesano soprattutto le immagini delle card.
+- Il sito viaggia dentro il Worker, non come asset statici: dall'ambiente cloud l'upload degli asset fallisce con 401, perché il proxy sostituisce il token temporaneo. Limite dello script: 3 MB compressi sul piano gratuito, 10 su quello a pagamento. Ora è a circa 2,3 e pesano soprattutto le immagini delle card.
 - Non pubblicare foto di persone. `docs/mucchio.jpg` è il ritaglio dei soli mattoncini e non finisce sul sito.
