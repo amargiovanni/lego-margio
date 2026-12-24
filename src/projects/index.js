@@ -1,4 +1,4 @@
-// Un progetto nuovo = un file qui accanto + una riga in questo elenco (e la sua immagine in src/img/<slug>.png).
+// Un progetto nuovo = un file qui accanto + una riga in questo elenco (e la sua immagine in src/img/<slug>.webp).
 import trenino from './trenino-a-vapore.js';
 import camioncino from './camioncino-dei-gelati.js';
 import smart from './smart-forfour.js';

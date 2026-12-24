@@ -37,7 +37,7 @@ for (const [f, m] of Object.entries(r.metafile.outputs)) { const u = f.slice(out
 
 for (const p of projects) {
   await mkdir(`${out}/${p.slug}`, { recursive: true });
-  await writeFile(`${out}/${p.slug}/index.html`, `${head(p.title + ' – istruzioni passo passo', p.blurb, `/${p.slug}/`, `/img/${p.slug}.png`).replace('</head>', shared.map(u => `<link rel="modulepreload" href="${u}">`).join('') + '</head>')}
+  await writeFile(`${out}/${p.slug}/index.html`, `${head(p.title + ' – istruzioni passo passo', p.blurb, `/${p.slug}/`, `/img/${p.slug}.webp`).replace('</head>', shared.map(u => `<link rel="modulepreload" href="${u}">`).join('') + '</head>')}
 <body><main class="build">
 <nav class="bar" aria-label="Sito"><a href="/">← Tutti i progetti</a></nav>
 <div class="stage"><canvas id="scena" role="img" aria-label="Modello 3D: ${esc(p.title)}. Trascina per girarlo."></canvas><button id="gira" type="button">Gira</button></div>
@@ -45,9 +45,9 @@ for (const p of projects) {
 <div class="nav"><button id="prev" type="button">Indietro</button><label class="mid"><span id="where"></span><input id="range" type="range" min="0" value="0" aria-label="Vai al passo"></label><button id="next" type="button">Avanti</button></div>
 </main><script type="module" src="${entry[p.slug]}"></script></body></html>`);
 }
-await writeFile(`${out}/index.html`, `${head('I progetti LEGO di Margio', 'Istruzioni interattive per costruire con i mattoncini che abbiamo in casa.', '/', projects[0] && `/img/${projects[0].slug}.png`)}
+await writeFile(`${out}/index.html`, `${head('I progetti LEGO di Margio', 'Istruzioni interattive per costruire con i mattoncini che abbiamo in casa.', '/', projects[0] && `/img/${projects[0].slug}.webp`)}
 <body><main class="home"><header><h1>Cosa costruiamo oggi?</h1><p>Progetti LEGO fatti con i mattoncini che abbiamo in casa. Scegline uno e segui i passi in 3D.</p></header>
-<ul class="projects">${projects.map(p => `<li><a class="card" href="/${p.slug}/"><img src="/img/${p.slug}.png" alt="" width="1600" height="1000"><div><h2>${esc(p.title)}</h2><p>${esc(p.blurb)}</p><p class="meta">${p.steps.flatMap(s => s.parts).length} pezzi, ${p.steps.length} passi</p></div></a></li>`).join('')}
+<ul class="projects">${projects.map(p => `<li><a class="card" href="/${p.slug}/"><img src="/img/${p.slug}.webp" alt="" width="1600" height="1000"><div><h2>${esc(p.title)}</h2><p>${esc(p.blurb)}</p><p class="meta">${p.steps.flatMap(s => s.parts).length} pezzi, ${p.steps.length} passi</p></div></a></li>`).join('')}
 <li><div class="slot"><span>Qui va il prossimo progetto</span></div></li></ul></main>
 <footer>LEGO® è un marchio del Gruppo LEGO, che non sponsorizza né approva questo sito. Smart è un marchio dei rispettivi titolari. Progetti fatti in casa.</footer></body></html>`);
 await writeFile(`${out}/404.html`, `${head('Pagina non trovata', 'Pagina non trovata', '/404')}<body><main class="home"><header><h1>Questo pezzo non c’è</h1><p><a href="/">Torna ai progetti</a></p></header></main></body></html>`);

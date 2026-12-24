@@ -6,4 +6,4 @@ Raccolta di progetti LEGO con istruzioni 3D passo passo. Un Worker Cloudflare (`
 - `npm run build`: genera `dist/` e il Worker in `worker/`.
 - `npm run deploy`: test, build e pubblicazione.
 
-Nuovo progetto: crea `src/projects/<slug>.js` (copia il camioncino), aggiungilo a `src/projects/index.js`, metti l'immagine in `src/img/<slug>.png`.
+Nuovo progetto: crea `src/projects/<slug>.js` (copia il camioncino), aggiungilo a `src/projects/index.js`, metti l'immagine in `src/img/<slug>.webp`.

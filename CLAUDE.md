@@ -6,7 +6,7 @@ Raccolta di progetti LEGO con istruzioni 3D passo passo, per un bambino e un gen
 
 - `npm ci`, poi `npm test`: verifica che ogni progetto sia costruibile.
 - `npm run build`: genera `dist/` e il Worker in `worker/`.
-- `node scripts/shoot.mjs <slug>`: dopo una build, crea `src/img/<slug>.png` e fotografa tutti i passi in `shots/`. Serve Playwright con Chromium, e Python con Pillow. Poi rifai la build.
+- `node scripts/shoot.mjs <slug>`: dopo una build, crea `src/img/<slug>.webp` e fotografa tutti i passi in `shots/`. Serve Playwright con Chromium, e Python con Pillow. Poi rifai la build.
 - `npm run deploy`: test, build e pubblicazione del Worker Cloudflare `lego-margio` sul dominio `lego.margio.uk`.
 
 ## Aggiungere un progetto
@@ -28,5 +28,5 @@ Raccolta di progetti LEGO con istruzioni 3D passo passo, per un bambino e un gen
 ## Vincoli
 
 - Due soli assi con ruote e una sola piastra verde 6x12: quasi tutti i progetti se li contendono. Dillo in `note`.
-- Il sito viaggia dentro il Worker, non come asset statici: dall'ambiente cloud l'upload degli asset fallisce con 401, perché il proxy sostituisce il token temporaneo. Limite dello script: 3 MB compressi sul piano gratuito, 10 su quello a pagamento. Ora è a circa 2,3 e pesano soprattutto le immagini delle card.
+- Il sito viaggia dentro il Worker, non come asset statici: dall'ambiente cloud l'upload degli asset fallisce con 401, perché il proxy sostituisce il token temporaneo. Limite dello script: 64 MiB non compressi, anche sul piano gratuito (dal 4 settembre 2026 non c'è più un limite sul compresso). Ora è a circa 1,1 MiB. Le immagini delle card sono WebP 1600x1000 a qualità 90, circa 100 KB l'una.
 - Non pubblicare foto di persone. `docs/mucchio.jpg` è il ritaglio dei soli mattoncini e non finisce sul sito.
