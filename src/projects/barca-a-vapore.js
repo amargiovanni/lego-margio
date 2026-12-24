@@ -1,0 +1,53 @@
+// Stesse unità degli altri: x lunghezza (la prua è a x=11), z larghezza, y altezza in piastrine.
+const p = (kind, color, x, z, y, w, d) => ({ kind, color, x, z, y, w, d });
+const b = (color, x, z, y, w, d) => p('brick', color, x, z, y, w, d);
+
+export default {
+  slug: 'barca-a-vapore',
+  title: 'La barca a vapore',
+  blurb: 'Cabina con le finestre, ciminiera a strisce e un carico da consegnare.',
+  note: 'Non usa nessun pezzo dell’aereo: potete tenerli montati tutti e due. Se avete il camioncino o la Smart, invece, prima vanno smontati.',
+  done: 'È una barca da tavolo o da tappeto: nella vasca entra acqua tra i mattoncini e va a fondo.',
+  go: 'Salpa!', sound: 'foghorn', motion: 'sail', hero: { az: 40, el: 26 },
+  together: ['aereo-a-elica'],
+  steps: [
+    { title: 'Il fondo', text: 'Metti quattro mattoncini rossi uno accanto all’altro. Il grigio 2×2 va davanti, al centro: lì sarà la prua.', az: 38, el: 36,
+      tip: 'Per ora sono sciolti. Li unisce il prossimo passo.',
+      parts: [b('red', 2, 1, 0, 2, 4), b('red', 4, 1, 0, 2, 4), b('red', 6, 1, 0, 2, 4), b('red', 8, 1, 0, 2, 4), b('grey', 10, 2, 0, 2, 2)] },
+    { title: 'La spina verde', text: 'Due mattoncini lunghi in fila, al centro. Dietro sporgono di due bottoncini, davanti arrivano a filo del grigio.', az: 38, el: 38,
+      parts: [b('green', 0, 2, 3, 6, 2), b('green', 6, 2, 3, 6, 2)] },
+    { title: 'Lo scafo si allarga', text: 'Due gialli arancio per lato: sporgono di un bottoncino in fuori e uno indietro. I due gialli piccoli stringono la prua.', az: 38, el: 38,
+      parts: [b('apricot', 1, 0, 3, 4, 2), b('apricot', 5, 0, 3, 4, 2), b('apricot', 1, 4, 3, 4, 2), b('apricot', 5, 4, 3, 4, 2), b('yellow', 9, 1, 3, 2, 1), b('yellow', 9, 4, 3, 2, 1)] },
+    { title: 'Il parapetto', text: 'Lungo il bordo: arancione dietro e giallo chiaro davanti, uguale sui due lati. I bianchi vanno a poppa e ai lati della prua.', az: 38, el: 42,
+      tip: 'La poppa è il dietro, la prua è il davanti.',
+      parts: [b('orange', 1, 0, 6, 4, 1), b('orange', 1, 5, 6, 4, 1), b('lemon', 5, 0, 6, 4, 1), b('lemon', 5, 5, 6, 4, 1), b('white', 0, 2, 6, 1, 2), b('white', 9, 1, 6, 2, 1), b('white', 9, 4, 6, 2, 1)] },
+    { title: 'Prua, panca e carico', text: 'L’arancione 2×2 chiude la prua. Subito dietro va la cassa verde con il pacchetto viola, poi la panca nocciola.', az: 42, el: 44,
+      parts: [b('orange', 10, 2, 6, 2, 2), b('lime', 8, 2, 6, 2, 2), b('lavender', 8, 2, 9, 1, 1), b('leather', 7, 2, 6, 1, 2)] },
+    { title: 'La cabina', text: 'Due telai finestra affiancati, uno per lato. Guardando dentro si vede dall’altra parte.', az: 38, el: 34,
+      tip: 'Tra la cabina e la panca resta una fila libera.',
+      parts: [p('frame', 'white', 2, 1, 6, 4, 2), p('frame', 'white', 2, 3, 6, 4, 2)] },
+    { title: 'Il tetto', text: 'La piastra marrone va al centro, per il lungo. Tiene insieme le due finestre e sporge di uno davanti e di uno dietro.', az: 38, el: 36,
+      parts: [p('plate', 'brown', 1, 2, 15, 6, 2)] },
+    { title: 'La ciminiera', text: 'Arancione, bianco, arancione, uno sull’altro. Lascia libera una fila del tetto dietro.', az: 38, el: 30,
+      parts: [b('orange', 2, 2, 16, 2, 2), b('white', 2, 2, 19, 2, 2), b('orange', 2, 2, 22, 2, 2)] },
+    { title: 'Luci e fiori', text: 'Sulla prua un cubetto rosso a sinistra e uno verde a destra, guardando avanti. Due fiori rosa a poppa.', az: 44, el: 34,
+      tip: 'Le barche vere fanno proprio così: di notte rosso e verde dicono da che parte stanno andando.',
+      parts: [b('red', 10, 1, 9, 1, 1), b('lime', 10, 4, 9, 1, 1), p('flower', 'pink', 0, 2, 9, 1, 1), p('flower', 'pink', 0, 3, 9, 1, 1)] },
+  ],
+  swaps: {
+    'brick red 2x4': 'Qualunque 2×4: è la parte che sta sott’acqua.',
+    'brick grey 2x2': 'Qualunque 2×2.',
+    'brick green 2x6': 'Va bene ogni 2×6. Se avete l’aereo montato, il nero e il rosso scuro sono lì.',
+    'brick lemon 1x4': 'Ogni 1×4, meglio uguale sui due lati.',
+    'brick lime 2x2': 'È il carico: un 2×2 a scelta.',
+    'brick lavender 1x1': 'Il pacchetto è facoltativo.',
+    'frame white 2x4': 'Se ne trovi uno solo, fai l’altro lato con mattoncini fino alla stessa altezza: tre.',
+    'plate brown 2x6': 'Vanno bene anche tre piastre 2×2 o due 2×4: devono toccare entrambe le finestre.',
+    'flower pink 1x1': 'Ci sono anche arancioni e verdi.',
+  },
+  seen: {
+    'brick red 2x4': 5, 'brick grey 2x2': 2, 'brick green 2x6': 2, 'brick apricot 2x4': 5, 'brick yellow 1x2': 2, 'brick orange 1x4': 2,
+    'brick lemon 1x4': 2, 'brick white 1x2': 3, 'brick orange 2x2': 3, 'brick lime 2x2': 3, 'brick lavender 1x1': 3, 'brick leather 1x2': 4,
+    'frame white 2x4': 2, 'plate brown 2x6': 1, 'brick white 2x2': 2, 'brick red 1x1': 1, 'brick lime 1x1': 3, 'flower pink 1x1': 2,
+  },
+};
