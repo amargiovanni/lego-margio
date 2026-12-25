@@ -23,7 +23,7 @@ Raccolta di progetti LEGO con istruzioni 3D passo passo, per un bambino e un gen
 - Un pezzo: `{kind, color, x, z, y, w, d}`. Tipi e colori in `src/parts.js`, geometrie in `src/model3d.js`.
 - `under: true`: si aggancia da sotto (passo "capovolgi").
 - Asse con ruote: raggio 1,5, centro a y = 0,6 unità. Sopra ci vuole un mattoncino di spessore prima di qualcosa di più largo.
-- Campi del progetto: `note`, `done`, `go`, `sound` (`jingle`, `horn`, `engine`, `foghorn`, `whistle`), `motion` (`fly`, `sail`, altrimenti guida), `hero` (inquadratura finale), `together` (progetti che devono poter restare montati insieme), `swaps` (sostituzioni), `seen` (pezzi contati nella foto).
+- Campi del progetto: `note`, `done`, `go`, `sound` (`jingle`, `horn`, `engine`, `foghorn`, `whistle`), `motion` (`fly`, `sail`, `hover`, altrimenti guida), `hero` (inquadratura finale), `together` (progetti che devono poter restare montati insieme), `swaps` (sostituzioni), `seen` (pezzi contati nella foto).
 
 ## Vincoli
 

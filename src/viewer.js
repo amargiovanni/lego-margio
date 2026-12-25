@@ -87,7 +87,9 @@ export function start(project) {
     const sc = new THREE.Scene(); lights(sc);
     const truck = new THREE.Group(); sc.add(truck);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.16 }));
-    const parts = project.steps.flatMap(s => s.parts), lo = parts.some(p => p.kind === 'axle') ? 0.6 - WHEEL_R : 0;
+    const parts = project.steps.flatMap(s => s.parts), lo = parts.some(p => p.kind === 'axle') ? 0.6 - WHEEL_R : project.motion === 'hover' ? Math.min(0, ...parts.map(p => p.y * U)) : 0;
+    // chi fluttua, a modello finito sta staccato da terra
+    const gap = i => (project.motion === 'hover' && (i === 0 || i > N) ? 1.6 : 0);
     const sea = project.motion === 'sail' ? new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 0.8, 96), new THREE.MeshStandardMaterial({ color: 0x4bb0d6, transparent: true, opacity: 0.6, roughness: 0.15 })) : null;
     if (sea) { sea.position.set(6, 0.55, 3); sea.receiveShadow = true; sea.renderOrder = 2; sc.add(sea); }
     floor.position.y = lo; floor.receiveShadow = true; sc.add(floor);
@@ -109,7 +111,7 @@ export function start(project) {
       // inquadra solo ciò che c'è a questo passo
       const vis = project.steps.slice(0, i).flatMap(s => s.parts);
       const top = Math.max(2.4, ...vis.map(p => (p.y + HEIGHT[p.kind]) * U));
-      const target = new THREE.Vector3((bx[0] + bx[1]) / 2, (top + lo) / 2, (bz[0] + bz[1]) / 2);
+      const target = new THREE.Vector3((bx[0] + bx[1]) / 2, (top + lo - gap(i)) / 2, (bz[0] + bz[1]) / 2);
       const end = i === 0 || i > N, wide = sea && end ? 2.6 : 0;
       const s = i === 0 || i > N ? project.hero ?? { az: 38, el: 20 } : project.steps[i - 1];
       const a = THREE.MathUtils.degToRad(s.az), e = THREE.MathUtils.degToRad(s.el);
@@ -118,7 +120,7 @@ export function start(project) {
       // distanza minima perché tutti gli angoli stiano nell'immagine
       const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize(), up = new THREE.Vector3().crossVectors(dir, right);
       const tv = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), th = tv * cam.aspect; let dist = 0;
-      for (const x of [bx[0] - wide, bx[1] + wide]) for (const y of [lo, top + 0.4]) for (const z of [bz[0] - wide, bz[1] + wide]) {
+      for (const x of [bx[0] - wide, bx[1] + wide]) for (const y of [lo - gap(i), top + 0.4]) for (const z of [bz[0] - wide, bz[1] + wide]) {
         const v = new THREE.Vector3(x, y, z).sub(target), f = v.dot(dir);
         dist = Math.max(dist, Math.abs(v.dot(right)) / th + f, Math.abs(v.dot(up)) / tv + f);
       }
@@ -137,6 +139,7 @@ export function start(project) {
     }
     function show(i, replay) {
       const first = token++ === 0, was = current; current = i;
+      floor.position.y = lo - gap(i);
       anims.forEach(a => a.res()); anims = [];
       truck.position.set(0, 0, 0); truck.rotation.set(0, 0, 0); if (sea) { sea.visible = i === 0 || i > N; floor.visible = !sea.visible; } props.forEach(q => { q.rotation.x = 0; }); canvas.style.opacity = '';
       groups.forEach((gs, s) => gs.forEach((g, j) => {
@@ -159,6 +162,11 @@ export function start(project) {
         const w = Math.sin(Math.PI * k) ** 0.7, t = k * Math.PI * 2;
         truck.position.set(2.2 * w * Math.sin(t), 0.16 * w * Math.sin(t * 4), 0);
         truck.rotation.set(0.07 * w * Math.sin(t * 3), 0, 0.05 * w * Math.cos(t * 4));
+      });
+      if (project.motion === 'hover') return tween(5600, 0, k => {
+        const w = Math.sin(Math.PI * k) ** 0.6, t = k * Math.PI * 2;
+        truck.position.set(4 * w * Math.sin(t), w * (2.2 + 0.35 * Math.sin(t * 5)), 0);
+        truck.rotation.set(0.09 * w * Math.sin(t * 3), 0, 0.12 * w * Math.cos(t));
       });
       const run = (from, to, ms, ease) => tween(ms, 0, k => { const x = from + (to - from) * ease(k); wheels.forEach(w => { w.rotation.z = -x / WHEEL_R; }); truck.position.x = x;
         props.forEach(q => { q.rotation.x = -x * 1.7; });
